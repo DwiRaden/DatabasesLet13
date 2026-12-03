@@ -1,132 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Permesinan Database</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d12">
+    <title>LETTING 13 DATABASE</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<section id="loginScreen" class="login-screen">
-  <div class="login-card">
-    <div class="logo">P</div>
-    <p class="eyebrow">STUDENT INFORMATION SYSTEM</p>
-    <h1>Permesinan Database</h1>
-    <p class="muted">Silakan masuk menggunakan akun akses terdaftar.</p>
+<div id="loginPage" class="login-page">
+    <div class="login-card">
+        <div class="brand-icon">L13</div>
+        <p class="eyebrow">PRIVATE ACCESS SYSTEM</p>
+        <h1>LETTING 13<span> DATABASE</span></h1>
+        <p class="muted">Silakan masuk menggunakan akun pengurus.</p>
 
-    <form id="loginForm">
-      <label>Username</label>
-      <input id="username" autocomplete="username" placeholder="Username" required>
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" type="text" placeholder="Masukkan username" autocomplete="username" required>
 
-      <label>Password</label>
-      <input id="password" type="password" autocomplete="current-password" placeholder="Password" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
 
-      <label>Access Keyword</label>
-      <input id="keyword" placeholder="Access keyword" required>
+            <label for="keyword">Kata Kunci</label>
+            <input id="keyword" type="password" placeholder="Masukkan kata kunci" required>
 
-      <button class="primary-btn" type="submit">ACCESS DATABASE ↗</button>
-      <p id="loginError" class="error"></p>
-    </form>
+            <button type="submit" class="primary-btn">MASUK KE SISTEM</button>
+            <p id="loginError" class="error"></p>
+        </form>
 
-    <p class="login-footer">AUTHORIZED ACCESS ONLY</p>
-  </div>
-</section>
-
-<div id="dashboard" class="app hidden">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-icon">P</div>
-      <div>
-        <strong>PERMESINAN</strong>
-        <small>DATABASE SYSTEM</small>
-      </div>
+        <div class="login-footer">LETTING 13 • AUTHORIZED ACCESS</div>
     </div>
+</div>
 
-    <p class="nav-label">NAVIGATION</p>
-    <button class="nav active" data-class="all">◈ Overview</button>
-    <button class="nav" data-class="1">01 · Permesinan 1</button>
-    <button class="nav" data-class="2">02 · Permesinan 2</button>
-    <button class="nav" data-class="3">03 · Permesinan 3</button>
-    <button class="nav" data-class="4">04 · Permesinan 4</button>
-    <button class="nav" data-class="5">05 · Permesinan 5</button>
+<div id="appPage" class="app-page hidden">
 
-    <div class="sidebar-bottom">
-      <div class="user-info">
-        <span class="online-dot"></span>
-        <span id="activeUser">User</span>
-      </div>
-      <button id="logoutBtn" class="logout-btn">↪ Logout</button>
-    </div>
-  </aside>
-
-  <main class="main">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">DATABASE MANAGEMENT</p>
-        <h2 id="pageTitle">Database Overview</h2>
-      </div>
-      <div class="system-status">
-        <span class="online-dot"></span> SYSTEM ONLINE
-      </div>
-    </header>
-
-    <section class="stats">
-      <div class="stat-card">
-        <p>TOTAL STUDENTS</p>
-        <h2 id="totalStudents">155</h2>
-        <small>Registered records</small>
-      </div>
-      <div class="stat-card">
-        <p>ACTIVE CLASSES</p>
-        <h2>05</h2>
-        <small>Permesinan 1–5</small>
-      </div>
-      <div class="stat-card">
-        <p>DATABASE STATUS</p>
-        <h2 class="green">ONLINE</h2>
-        <small>Local database loaded</small>
-      </div>
-    </section>
-
-    <section class="data-panel">
-      <div class="panel-heading">
-        <div>
-          <h3>Student Records</h3>
-          <p id="resultInfo">Menampilkan data siswa</p>
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon small">L13</div>
+            <div>
+                <strong>LETTING 13</strong>
+                <span>DATABASE SYSTEM</span>
+            </div>
         </div>
-        <span class="record-label">STUDENT DIRECTORY</span>
-      </div>
 
-      <div class="filters">
-        <input id="searchInput" type="search" placeholder="⌕  Cari nama siswa...">
-        <select id="classFilter">
-          <option value="all">Semua kelas</option>
-          <option value="1">Permesinan 1</option>
-          <option value="2">Permesinan 2</option>
-          <option value="3">Permesinan 3</option>
-          <option value="4">Permesinan 4</option>
-          <option value="5">Permesinan 5</option>
-        </select>
-      </div>
+        <div class="sidebar-label">MENU UTAMA</div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>NO.</th><th>NAMA SISWA</th><th>KELAS</th></tr>
-          </thead>
-          <tbody id="studentTable"></tbody>
-        </table>
-        <div id="emptyState" class="empty hidden">Tidak ada data yang cocok.</div>
-      </div>
-    </section>
+        <button class="nav-btn active" id="navRecorder">
+            <span>▤</span> Mode Pencatat
+        </button>
 
-    <footer>PERMESINAN DATABASE · LOCAL ACCESS SYSTEM</footer>
-  </main>
+        <div class="sidebar-bottom">
+            <div class="user-info">
+                <div class="user-avatar">U</div>
+                <div>
+                    <strong id="currentUser">Pengurus</strong>
+                    <span>Authorized Account</span>
+                </div>
+            </div>
+            <button id="logoutBtn" class="logout-btn">Keluar Sistem ↗</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">LETTING 13 / MANAGEMENT PANEL</p>
+                <h2>Mode Pencatat</h2>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">LETTING 13 DATABASE</p>
+                <h1>Selamat datang di sistem.</h1>
+                <p>Kelola data keterlambatan siswa dengan lebih cepat dan terstruktur.</p>
+            </div>
+            <div class="welcome-mark">L13</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Kelas</span>
+                <strong id="totalClasses">0</strong>
+                <small>Terdaftar dalam sistem</small>
+            </div>
+            <div class="stat-card">
+                <span>Total Siswa</span>
+                <strong id="totalStudents">0</strong>
+                <small>Data siswa tersedia</small>
+            </div>
+            <div class="stat-card">
+                <span>Siswa Dipilih</span>
+                <strong id="selectedCount">0</strong>
+                <small>Untuk laporan saat ini</small>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ATTENDANCE MANAGEMENT</p>
+                    <h2>Daftar Siswa</h2>
+                    <p class="muted">Pilih siswa yang terlambat memasuki masjid.</p>
+                </div>
+                <button id="resetBtn" class="secondary-btn">Reset Pilihan</button>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input id="searchInput" type="text" placeholder="Cari nama siswa atau kelas...">
+            </div>
+
+            <div id="classList" class="class-list">
+                <div class="loading">Memuat data siswa...</div>
+            </div>
+        </section>
+
+        <section class="report-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">REPORT GENERATOR</p>
+                    <h2>Hasil Laporan</h2>
+                    <p class="muted">Laporan dibuat otomatis berdasarkan urutan kelas dan absensi.</p>
+                </div>
+                <span class="report-tag">LIVE PREVIEW</span>
+            </div>
+
+            <pre id="reportOutput" class="report-output">Belum ada siswa yang dipilih.</pre>
+
+            <button id="copyBtn" class="primary-btn copy-btn">
+                SALIN HASIL LAPORAN
+            </button>
+            <p id="copyStatus" class="copy-status"></p>
+        </section>
+
+        <footer>
+            <span>LETTING 13 DATABASE</span>
+            <span>PRIVATE MANAGEMENT SYSTEM</span>
+        </footer>
+    </main>
 </div>
 
 <script src="script.js"></script>
 </body>
-  </html>
-        
+</html>
