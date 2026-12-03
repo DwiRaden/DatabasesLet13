@@ -1,6 +1,5 @@
-
 {
-  "accounts": [
+  "pengurus": [
     {"username":"raden","password":"DwiRadenAcces","keyword":"raden"},
     {"username":"akses1","password":"DwiRadenAcces1","keyword":"radenacces1"},
     {"username":"akses2","password":"DwiRadenAcces2","keyword":"radenacces2"},
