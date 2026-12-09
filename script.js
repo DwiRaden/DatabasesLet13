@@ -1,3 +1,4 @@
+
 const loginPage = document.getElementById("loginPage");
 const appPage = document.getElementById("appPage");
 
@@ -21,6 +22,11 @@ const logoutBtn = document.getElementById("logoutBtn");
 let accounts = [];
 let classes = [];
 let selectedStudents = new Set();
+
+// Menyimpan waktu setiap siswa dipilih
+let studentTimestamps = new Map();
+
+const TIME_ZONE = "Asia/Jakarta";
 
 const CLASS_ORDER = [
     "pm1",
@@ -194,9 +200,16 @@ function renderClasses() {
 
                 checkbox.addEventListener("change", function() {
                     if (checkbox.checked) {
+                        // Catat waktu saat siswa dipilih
                         selectedStudents.add(studentKey);
+                        studentTimestamps.set(
+                            studentKey,
+                            new Date()
+                        );
                     } else {
+                        // Hapus pilihan dan waktu siswa
                         selectedStudents.delete(studentKey);
+                        studentTimestamps.delete(studentKey);
                     }
 
                     updateReport();
@@ -232,15 +245,49 @@ function renderClasses() {
     }
 }
 
-// TANGGAL OTOMATIS
+// MENGAMBIL TANGGAL WIB
 function getCurrentDate() {
-    return new Intl.DateTimeFormat("id-ID", {
+    const now = new Date();
+
+    const parts = new Intl.DateTimeFormat("id-ID", {
         weekday: "long",
         day: "2-digit",
-        month: "long",
+        month: "2-digit",
         year: "numeric",
-        timeZone: "Asia/Jakarta"
-    }).format(new Date());
+        timeZone: TIME_ZONE
+    }).formatToParts(now);
+
+    const getPart = (type) =>
+        parts.find(part => part.type === type)?.value || "";
+
+    const weekday = getPart("weekday");
+    const day = getPart("day");
+    const month = getPart("month");
+    const year = getPart("year");
+
+    const formattedWeekday =
+        weekday.charAt(0).toUpperCase() + weekday.slice(1);
+
+    return `${formattedWeekday}, tanggal ${day}/${month}/${year}`;
+}
+
+// MENGUBAH WAKTU MENJADI FORMAT HH.MM WIB
+function formatStudentTime(date) {
+    if (!date) {
+        return "--.-- WIB";
+    }
+
+    const parts = new Intl.DateTimeFormat("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+        timeZone: TIME_ZONE
+    }).formatToParts(date);
+
+    const hour = parts.find(part => part.type === "hour")?.value || "00";
+    const minute = parts.find(part => part.type === "minute")?.value || "00";
+
+    return `${hour}.${minute} WIB`;
 }
 
 // MENGAMBIL SISWA BERDASARKAN URUTAN ABSENSI
@@ -254,7 +301,8 @@ function getSelectedStudents() {
             if (selectedStudents.has(key)) {
                 result.push({
                     name: studentName,
-                    classCode: classItem.code
+                    classCode: classItem.code,
+                    time: studentTimestamps.get(key)
                 });
             }
         });
@@ -274,13 +322,15 @@ function generateReport() {
     const date = getCurrentDate();
 
     const studentLines = students.map((student, index) => {
-        return `${index + 1}. ${student.name} (${student.classCode})`;
+        const time = formatStudentTime(student.time);
+
+        return `${index + 1}. ${student.name} (${student.classCode}) - ${time}`;
     });
 
     return [
-        `Assalamu'alaikum, siap kak izin mengirimkan list nama anak yang telat memasuki masjid pada saat sholat dzuhur di tanggal ${date}.`,
+        `Assalamu'alaikum, Siap kak izin mengirimkan list nama anak yang telat memasuki masjid pada saat sholat dzuhur di hari ${date}.`,
         "",
-        "berikut list nya :",
+        "Berikut List Nya:",
         "",
         ...studentLines
     ].join("\n");
@@ -302,6 +352,7 @@ searchInput.addEventListener("input", renderClasses);
 // RESET PILIHAN
 resetBtn.addEventListener("click", function() {
     selectedStudents.clear();
+    studentTimestamps.clear();
 
     renderClasses();
     updateReport();
@@ -342,6 +393,7 @@ copyBtn.addEventListener("click", async function() {
 // LOGOUT
 logoutBtn.addEventListener("click", function() {
     selectedStudents.clear();
+    studentTimestamps.clear();
 
     document.getElementById("username").value = "";
     document.getElementById("password").value = "";
