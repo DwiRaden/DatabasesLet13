@@ -19,6 +19,8 @@ const copyStatus = document.getElementById("copyStatus");
 const resetBtn = document.getElementById("resetBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
+const SESSION_KEY = "letting13_login_session";
+
 let accounts = [];
 let classes = [];
 let selectedStudents = new Set();
@@ -41,6 +43,24 @@ const CLASS_ORDER = [
     "mplb2",
     "akl"
 ];
+
+// MEMBUKA HALAMAN APLIKASI
+function openApp(account) {
+    loginPage.classList.add("hidden");
+    appPage.classList.remove("hidden");
+
+    document.getElementById("currentUser").textContent =
+        account.username;
+
+    renderClasses();
+    updateReport();
+}
+
+// MEMBUKA HALAMAN LOGIN
+function openLogin() {
+    appPage.classList.add("hidden");
+    loginPage.classList.remove("hidden");
+}
 
 // MEMUAT DATABASE
 async function loadDatabase() {
@@ -67,6 +87,24 @@ async function loadDatabase() {
         updateStatistics();
         renderClasses();
         updateReport();
+
+        // MEMULIHKAN SESI LOGIN
+        const savedUsername = localStorage.getItem(SESSION_KEY);
+
+        if (savedUsername) {
+            const savedAccount = accounts.find(account =>
+                account.username === savedUsername
+            );
+
+            if (savedAccount) {
+                openApp(savedAccount);
+            } else {
+                localStorage.removeItem(SESSION_KEY);
+                openLogin();
+            }
+        } else {
+            openLogin();
+        }
 
     } catch (error) {
         classList.innerHTML = `
@@ -103,14 +141,10 @@ loginForm.addEventListener("submit", function(event) {
 
     loginError.textContent = "";
 
-    loginPage.classList.add("hidden");
-    appPage.classList.remove("hidden");
+    // SIMPAN SESI LOGIN
+    localStorage.setItem(SESSION_KEY, account.username);
 
-    document.getElementById("currentUser").textContent =
-        account.username;
-
-    renderClasses();
-    updateReport();
+    openApp(account);
 });
 
 // STATISTIK
@@ -284,8 +318,11 @@ function formatStudentTime(date) {
         timeZone: TIME_ZONE
     }).formatToParts(date);
 
-    const hour = parts.find(part => part.type === "hour")?.value || "00";
-    const minute = parts.find(part => part.type === "minute")?.value || "00";
+    const hour =
+        parts.find(part => part.type === "hour")?.value || "00";
+
+    const minute =
+        parts.find(part => part.type === "minute")?.value || "00";
 
     return `${hour}.${minute} WIB`;
 }
@@ -392,6 +429,9 @@ copyBtn.addEventListener("click", async function() {
 
 // LOGOUT
 logoutBtn.addEventListener("click", function() {
+    // HAPUS SESI LOGIN
+    localStorage.removeItem(SESSION_KEY);
+
     selectedStudents.clear();
     studentTimestamps.clear();
 
@@ -399,8 +439,9 @@ logoutBtn.addEventListener("click", function() {
     document.getElementById("password").value = "";
     document.getElementById("keyword").value = "";
 
-    appPage.classList.add("hidden");
-    loginPage.classList.remove("hidden");
+    loginError.textContent = "";
+
+    openLogin();
 
     updateReport();
 });
