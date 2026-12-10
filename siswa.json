@@ -1,4 +1,3 @@
-
 {
   "classes": [
     {
@@ -321,21 +320,103 @@
       "name": "Manajemen Perkantoran dan Layanan Bisnis 1",
       "code": "X MPLB 1",
       "major": "MPLB",
-      "students": []
+      "students": [
+        "Ache Mustika Sari",
+        "Ahmad Ali Fatkhur Rozaqi",
+        "Aisyah Putri Rahmawati",
+        "Aleesya Dania",
+        "Alisha Kamalia Juan",
+        "Asri Revani Lestari",
+        "Audy Soraya",
+        "Ayu Rahmadani Hidayat",
+        "Azalia Dafa Ardhani",
+        "Bilqis Zaskia Natasya",
+        "Felicia Zaina Azmi",
+        "Firnie Verlietha",
+        "Geiseirra Raihannisa Sahid",
+        "Hanifa Dhiwanndari",
+        "Khaerul Fazriel",
+        "Kholifah Nur Mukit",
+        "Malika Azzahra",
+        "Meyllisa Jonita",
+        "Nadia Nurin Najma",
+        "Nadia Ristanti",
+        "Naufal Ihsan Arrasyid",
+        "Quaneisha Diandra Widyanti",
+        "Quinsya Alieka Nazwa",
+        "Salwa Setya Safitri",
+        "Shaffiya Husna",
+        "Tifani Nabila Putri",
+        "Cesa Indri Ramadhani"
+      ]
     },
     {
       "id": "mplb2",
       "name": "Manajemen Perkantoran dan Layanan Bisnis 2",
       "code": "X MPLB 2",
       "major": "MPLB",
-      "students": []
+      "students": [
+        "Adisti Talitha Azmi",
+        "Adiva Farisah Liandri",
+        "Aira Rafida",
+        "Ajeng Nayla Putri",
+        "Alfi Aulia Syarifah",
+        "Aliya Zafira Riefi Putri",
+        "Asyifa Tunisa",
+        "Aulia Insani",
+        "Azzahra Bilqis Febryani",
+        "Devi Nur Aini",
+        "Elsa Azzahra Hakim",
+        "Fameila Regiska As Zahra",
+        "Filza Kalylla Khairani",
+        "Keisha Putri Yasmine",
+        "Khairunisa Auli Amelia",
+        "Laila Fitri",
+        "Luthfi Asyahra",
+        "Nabila Yunita",
+        "Naditah Ramadani Putri",
+        "Nur Arsely",
+        "Nuraeni",
+        "Rifany Nur Apriliany",
+        "Sania Balqis Kazari",
+        "Talitha Zahran Nuraini",
+        "Vesha Mula Rahayu",
+        "Zahra Labibah",
+        "Raissa Ayu Regganis"
+      ]
     },
     {
       "id": "akl",
       "name": "Akuntansi dan Keuangan Lembaga",
       "code": "X AKL",
       "major": "AKL",
-      "students": []
+      "students": [
+        "Afivah Ambar Wati",
+        "Alif Habib Putera",
+        "Ayu Rahmawati",
+        "Belinda Andara Putri",
+        "Cindy Aulia Putri",
+        "Deisya Putri Prasetyo",
+        "Farzana Keisya Amelia",
+        "Fatih Abiyyu Fadillah",
+        "Gevany Christiani Ananda",
+        "Idenaya Mentari Samtik",
+        "Indira Febriyanti",
+        "Jibril Hibatullah",
+        "Maya Khasanah",
+        "Mutia Nurul Nida",
+        "Nadhifa Athaya Al Athir",
+        "Pandu Sarip",
+        "Quinsha Ayu Pawestri",
+        "Rahayu Juliana Rudin",
+        "Salma Aisyatunnisa",
+        "Shafiyah Farah Azzahra",
+        "Siti Umayah",
+        "Yuliana Nurfatmawati",
+        "Zahwa Calista Prasiska",
+        "Nur Hidayati",
+        "Intan Andini"
+      ]
     }
   ]
 }
